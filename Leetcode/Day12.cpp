@@ -1,10 +1,25 @@
 #include <algorithm>
-#include <numeric>
+#include <iostream>
 #include <vector>
-#include <bits/stdc++.h>
+
 using namespace std;
 
 class Solution {
+private:
+    long long getGcd(long long a, long long b) {
+        while (b != 0) {
+            long long t = a % b;
+            a = b;
+            b = t;
+        }
+        return a;
+    }
+
+    long long getLcm(long long a, long long b) {
+        if (a == 0 || b == 0) return 0;
+        return (a / getGcd(a, b)) * b;
+    }
+
 public:
     int maxLength(vector<int>& nums) {
         int n = static_cast<int>(nums.size());
@@ -25,8 +40,8 @@ public:
                     break;
                 }
                 prod *= x;
-                g = (g == 0) ? x : std::gcd(g, x);
-                l = std::lcm(l, x);
+                g = (g == 0) ? x : getGcd(g, x);
+                l = getLcm(l, x);
 
                 if (prod == l * g) {
                     ans = max(ans, j - i + 1);
@@ -37,3 +52,28 @@ public:
         return ans;
     }
 };
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    Solution sol;
+
+    vector<int> ex1 = {1, 2, 1, 2, 1, 1, 1};
+    vector<int> ex2 = {2, 3, 4, 5, 6};
+    vector<int> ex3 = {1, 2, 3, 1, 4, 5, 1};
+
+    cout << "Example 1: " << sol.maxLength(ex1) << "\n"; // Expected: 5
+    cout << "Example 2: " << sol.maxLength(ex2) << "\n"; // Expected: 3
+    cout << "Example 3: " << sol.maxLength(ex3) << "\n"; // Expected: 5
+
+    // Custom input test (optional):
+    // int n;
+    // if (cin >> n) {
+    //     vector<int> nums(n);
+    //     for (int i = 0; i < n; ++i) cin >> nums[i];
+    //     cout << sol.maxLength(nums) << "\n";
+    // }
+
+    return 0;
+}
